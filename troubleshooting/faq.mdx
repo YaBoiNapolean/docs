@@ -1,0 +1,194 @@
+---
+title: 'FAQ: Plans, Limits, Domains, and Support'
+description: 'Answers to common questions about resources, plan limits, database migration, custom domains, data export, SLAs, regions, rollbacks, and support.'
+---
+
+If you have a question not covered here, check the rest of the documentation or reach out to support. You can find the support contact options in the last question below.
+
+<AccordionGroup>
+  <Accordion title="What counts as a resource?">
+    A resource is any infrastructure component you add to a project using the visual wizard. Resources include:
+
+    - **Databases** — PostgreSQL, MySQL, Redis, and MongoDB instances
+    - **Storage buckets** — object storage for files, images, and backups
+    - **Authentication services** — user identity and OAuth providers
+    - **API services** — REST or GraphQL endpoints you deploy
+    - **Background workers** — scheduled jobs and queue processors
+    - **Custom services** — any container-based workload
+
+    Each resource counts as one unit against your plan's resource limit. Multiple environments each have their own set of resources, so a database in production and the same database in staging count as two separate resources.
+  </Accordion>
+
+  <Accordion title="What are the Free plan limits?">
+    The Free plan includes:
+
+    - **1 project** with **1 environment** (production)
+    - **100 compute hours per month** across all resources in that project
+    - **1 GB of storage**
+    - **5 GB of outbound bandwidth per month**
+    - **1 team member** (Owner only — no collaboration)
+
+    Free plan resources pause automatically after 30 minutes of inactivity to conserve your compute hours. You can resume a paused resource by opening it in the dashboard and clicking **Resume**.
+
+    The Free plan does not include custom domains, email support, or an SLA.
+  </Accordion>
+
+  <Accordion title="How do I migrate an existing database to the platform?">
+    The platform does not currently provide an automated migration wizard, but you can migrate any PostgreSQL, MySQL, or MongoDB database using standard export and import tools.
+
+    **General steps:**
+
+    <Steps>
+      <Step title="Provision a new database resource">
+        Create a database resource in your project using the visual wizard. Choose the same engine (PostgreSQL, MySQL, etc.) and an appropriate storage size.
+      </Step>
+      <Step title="Export your existing data">
+        Use your database's native dump tool to export your data. For example, for PostgreSQL:
+
+        ```bash
+        pg_dump -h your-existing-host -U username -d dbname -F c -f backup.dump
+        ```
+      </Step>
+      <Step title="Find your new database connection string">
+        Open the new database resource's **Connection** tab in the platform to get the host, port, username, password, and database name.
+      </Step>
+      <Step title="Import into the new database">
+        Restore the dump into the new database:
+
+        ```bash
+        pg_restore -h platform-host -U username -d dbname -F c backup.dump
+        ```
+      </Step>
+      <Step title="Update your connection strings">
+        Update any environment variables or secrets in your project that reference the old database host with the new connection string.
+      </Step>
+      <Step title="Redeploy and verify">
+        Deploy your project and confirm that your services connect successfully to the new database.
+      </Step>
+    </Steps>
+
+    <Tip>
+    Test the migration in a staging environment before switching production traffic over. Keep the old database running until you have confirmed the migration is successful.
+    </Tip>
+  </Accordion>
+
+  <Accordion title="Does the platform support custom domains?">
+    Yes, custom domains are supported on Core, Pro, and Enterprise plans. Free plan projects use a platform-assigned subdomain (`your-project.infracreator.app`).
+
+    To set up a custom domain:
+
+    1. Go to your project's **Settings** > **Domains**.
+    2. Click **Add Domain** and enter your domain name.
+    3. Follow the instructions to add the provided DNS records (a CNAME or A record) at your DNS registrar.
+    4. Once DNS propagates, the platform automatically provisions a TLS certificate for your domain.
+
+    DNS propagation typically takes between a few minutes and 48 hours depending on your registrar and TTL settings.
+  </Accordion>
+
+  <Accordion title="How do I export my project data?">
+    You can export your project data in two ways:
+
+    **Database data:** Use your database engine's native dump tool (as described in the migration question above) to export data at any time using the connection credentials from the resource's **Connection** tab.
+
+    **Project configuration:** Go to **Settings** > **General** and click **Export Configuration**. This downloads a JSON file containing your project's resource definitions, environment variables (secret values are excluded), and service connection graph. You can use this file to recreate the project structure or as documentation.
+
+    <Note>
+    The configuration export does not contain stored file data from storage buckets. Download bucket contents separately using the platform API or a compatible S3 client if your storage resource is S3-compatible.
+    </Note>
+  </Accordion>
+
+  <Accordion title="What SLA and uptime guarantee does the platform provide?">
+    SLA commitments depend on your plan tier:
+
+    | Plan | Uptime SLA |
+    |---|---|
+    | Free | No SLA |
+    | Core | 99.5% monthly uptime |
+    | Pro | 99.9% monthly uptime |
+    | Enterprise | Up to 99.99% (negotiated) |
+
+    The SLA covers the platform's ability to serve your deployed infrastructure. Scheduled maintenance windows are excluded and announced at least 48 hours in advance on the platform status page.
+
+    If uptime falls below the guaranteed level in a given month, you are eligible for a service credit. To request a credit, contact support within 15 days of the end of the affected billing month and include your project ID and the dates of the downtime.
+  </Accordion>
+
+  <Accordion title="How does data residency work, and can I choose my region?">
+    You select the region for a project when you create it. Available regions currently include:
+
+    - US East (N. Virginia)
+    - US West (Oregon)
+    - EU West (Ireland)
+    - EU Central (Frankfurt)
+    - Asia Pacific (Singapore)
+    - Asia Pacific (Tokyo)
+
+    All data for a project — including databases, storage, and deployed service containers — is stored and processed within the selected region. Data does not leave the region except for outbound bandwidth to end users.
+
+    The project region cannot be changed after the first deployment. If you need to move to a different region, create a new project in that region and migrate your resources and data.
+
+    Enterprise customers can discuss dedicated infrastructure and stricter data residency requirements, including single-tenant deployments, with the sales team.
+  </Accordion>
+
+  <Accordion title="How many team members can I have per project?">
+    The number of team members you can invite to a project depends on your plan:
+
+    | Plan | Team members per project |
+    |---|---|
+    | Free | 1 (Owner only) |
+    | Core | 5 |
+    | Pro | 25 |
+    | Enterprise | Unlimited |
+
+    Team member limits apply per project, not per account. If you own multiple projects on the Core plan, each project can have up to 5 members independently.
+
+    A person invited to multiple projects counts separately toward each project's member limit.
+  </Accordion>
+
+  <Accordion title="How are deployments rolled back if something goes wrong?">
+    The platform keeps a deployment history for every project environment. If a new deployment causes problems, you can roll back to any previous successful deployment.
+
+    To roll back:
+
+    1. Open your project and select the affected environment.
+    2. Click **Deployment History** in the left sidebar.
+    3. Find the last known good deployment in the list.
+    4. Click **...** next to it and select **Roll Back to This Deployment**.
+    5. Confirm the rollback.
+
+    The rollback redeploys the exact resource configuration, environment variable values, and service connections that were in place at the time of that deployment. The rollback itself appears as a new entry in the deployment history.
+
+    <Note>
+    Rolling back a deployment does not roll back data stored in databases or storage buckets. If a deployment wrote data that needs to be reverted, you must restore a database backup separately.
+    </Note>
+  </Accordion>
+
+  <Accordion title="Can I use the platform API to automate project management?">
+    Yes. The platform provides a REST API that lets you automate actions such as creating and deleting resources, triggering deployments, retrieving monitoring metrics, and managing environment variables.
+
+    Authenticate API requests using an API key from **Account Settings** > **API Keys**. Pass the key in the `Authorization` header:
+
+    ```bash
+    curl https://<your-api-base-url>/v1/projects \
+      -H "Authorization: Bearer YOUR_API_KEY"
+    ```
+
+    API access is available on all plan tiers, including Free. Refer to the platform's built-in API reference (available from the dashboard under **Help > API Reference**) for the full list of endpoints and schemas.
+  </Accordion>
+
+  <Accordion title="How do I contact support?">
+    Support channels and response times vary by plan:
+
+    | Plan | Support channel | Response time |
+    |---|---|---|
+    | Free | Community forums | No guaranteed response |
+    | Core | Email | Within 48 hours |
+    | Pro | Priority email | Within 8 hours |
+    | Enterprise | Dedicated Slack channel + email | Per agreement |
+
+    **Community forums:** Visit the community forums linked from the **Help** menu inside the platform to search existing threads or post a new question.
+
+    **Email support (Core and above):** Use the **Contact Support** button in the platform's Help menu. Include your project ID, a description of the problem, and any relevant error messages or deployment log excerpts to help the team respond faster.
+
+    **Enterprise:** Your named account manager and dedicated Slack channel details are provided during onboarding.
+  </Accordion>
+</AccordionGroup>

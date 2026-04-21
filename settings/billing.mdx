@@ -1,0 +1,150 @@
+---
+title: 'Billing, Plans, and Usage Management'
+description: 'Compare plan tiers, understand usage-based charges for compute and storage, manage payment methods, and download invoices for your account.'
+---
+
+Your billing account is tied to your user account and covers all projects you own. Charges are calculated monthly based on your plan tier plus any usage-based costs that exceed your plan's included allowances. You can review current usage, update payment details, and manage your plan from the **Billing** page in account settings.
+
+## Plan tiers
+
+Choose the plan that matches your team's size and infrastructure needs. All plans include the visual wizard, drag-and-drop service connections, one-click deployments, and the real-time monitoring dashboard.
+
+<Tabs>
+  <Tab title="Free">
+    The Free plan is designed for individual developers experimenting with the platform.
+
+    | Feature | Free |
+    |---|---|
+    | Projects | 1 |
+    | Environments per project | 1 (production only) |
+    | Team members | 1 (Owner only) |
+    | Compute hours included | 100 hrs/mo |
+    | Storage included | 1 GB |
+    | Bandwidth included | 5 GB/mo |
+    | Support | Community forums |
+    | Custom domains | No |
+    | SLA | No |
+
+    Free plan resources pause automatically after 30 minutes of inactivity to conserve your included compute hours.
+  </Tab>
+  <Tab title="Core">
+    The Core plan ($20/month) is suited for solo developers and small teams building production workloads.
+
+    | Feature | Core |
+    |---|---|
+    | Projects | 5 |
+    | Environments per project | 3 (dev, staging, production) |
+    | Team members | 5 |
+    | Compute hours included | 500 hrs/mo |
+    | Storage included | 20 GB |
+    | Bandwidth included | 50 GB/mo |
+    | Support | Email (48-hour response) |
+    | Custom domains | Yes |
+    | SLA | 99.5% uptime |
+
+    Resources on the Core plan do not pause automatically.
+  </Tab>
+  <Tab title="Pro">
+    The Pro plan ($100/month) is built for growing teams that need higher limits and faster support.
+
+    | Feature | Pro |
+    |---|---|
+    | Projects | 20 |
+    | Environments per project | Unlimited |
+    | Team members | 25 |
+    | Compute hours included | 2,000 hrs/mo |
+    | Storage included | 100 GB |
+    | Bandwidth included | 500 GB/mo |
+    | Support | Priority email (8-hour response) |
+    | Custom domains | Yes |
+    | SLA | 99.9% uptime |
+
+    Pro accounts include audit logs, SSO (SAML 2.0), and advanced role-based access control.
+  </Tab>
+  <Tab title="Enterprise">
+    The Enterprise plan is a custom arrangement for organizations with large-scale infrastructure needs, compliance requirements, or dedicated support expectations.
+
+    Enterprise features typically include:
+
+    - Unlimited projects and team members
+    - Custom compute, storage, and bandwidth packages
+    - Dedicated infrastructure and private networking
+    - Custom data residency and region selection
+    - SAML SSO and directory sync (SCIM)
+    - Dedicated onboarding and a named account manager
+    - SLA up to 99.99% uptime
+
+    <Note>
+    Enterprise pricing is negotiated individually based on your usage profile and requirements. Use the **Contact Sales** button on the platform's pricing page to start a conversation.
+    </Note>
+  </Tab>
+</Tabs>
+
+## Usage-based billing
+
+In addition to your monthly plan fee, you are charged for usage that exceeds the amounts included in your plan. Overage charges apply to three dimensions:
+
+<CardGroup cols={3}>
+  <Card title="Compute hours" icon="microchip">
+    One compute hour equals one resource (such as a database or API service) running for one hour. Multiple active resources accumulate compute hours in parallel.
+  </Card>
+  <Card title="Storage (GB)" icon="hard-drive">
+    Storage is measured as the peak gigabytes stored during the billing month across all databases, object storage buckets, and file systems in your account.
+  </Card>
+  <Card title="Bandwidth (GB)" icon="arrow-right-arrow-left">
+    Bandwidth counts all data transferred out of your infrastructure to the public internet. Internal traffic between your own services does not count.
+  </Card>
+</CardGroup>
+
+Overage rates are shown on the **Billing** page under **Usage & Pricing**. Charges are metered in real time and reflected in the current month's estimated invoice.
+
+<Tip>
+Set a **Billing Alert** from the Billing page to receive an email when your estimated monthly charge reaches a threshold you specify. This helps you avoid unexpected overage bills.
+</Tip>
+
+## Update your payment method
+
+1. Go to **Account Settings** > **Billing**.
+2. Click **Payment Methods**.
+3. Click **Add Payment Method** and enter your card details.
+4. Click **Save**.
+5. To set the new card as the default, click **Make Default** next to it.
+
+You can store multiple payment methods and designate one as the default. Invoices are charged to the default method on the first day of each billing month.
+
+<Note>
+The platform accepts Visa, Mastercard, American Express, and Discover. ACH bank transfers are available on Enterprise plans only.
+</Note>
+
+## Invoice history
+
+All past invoices are available for download from the **Billing** page.
+
+1. Go to **Account Settings** > **Billing** > **Invoice History**.
+2. Find the invoice you need in the list.
+3. Click **Download** to save it as a PDF.
+
+Invoices include an itemized breakdown of plan fees and all usage-based charges for the billing period.
+
+## Upgrade or downgrade your plan
+
+### Upgrade
+
+1. Go to **Account Settings** > **Billing** > **Plan**.
+2. Click **Upgrade Plan**.
+3. Select your new plan tier.
+4. Review the pricing summary and click **Confirm Upgrade**.
+
+Upgrades take effect immediately. Your first invoice after upgrading is prorated based on the number of days remaining in the current billing month.
+
+### Downgrade
+
+1. Go to **Account Settings** > **Billing** > **Plan**.
+2. Click **Change Plan** and select a lower tier.
+3. Review what limits will change and click **Confirm Downgrade**.
+
+Downgrades take effect at the end of the current billing month. You keep access to your current plan's features and limits until the billing cycle ends.
+
+<Warning>
+Before downgrading, verify that your current usage fits within the lower plan's limits. Projects, environments, or team members that exceed the new plan's limits will be set to read-only until you reduce them to within the allowed counts.
+</Warning>

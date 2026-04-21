@@ -1,0 +1,79 @@
+---
+title: "Add a New Resource to Your Project"
+description: "Use the Resource Wizard to add databases, storage buckets, authentication services, and custom APIs to any project in a few guided steps."
+---
+
+Every project in Digital Infrastructure Creator is built from resources — the individual infrastructure components that power your application. The Resource Wizard walks you through adding a new resource step by step, so you can go from an empty project to a running database, storage bucket, or authentication service without touching any configuration files.
+
+<Steps>
+  <Step title="Open the Resource Wizard">
+    Navigate to your project and click **Add Resource** in the top-right corner of the project dashboard. The Resource Wizard opens as a full-screen panel.
+  </Step>
+
+  <Step title="Choose a resource type">
+    Select the category that matches what you want to add. Four categories are available:
+
+    <CardGroup cols={2}>
+      <Card title="Database" icon="database">
+        Relational databases such as PostgreSQL and MySQL, or document stores.
+      </Card>
+      <Card title="Storage" icon="hard-drive">
+        S3-compatible object storage buckets for files, assets, and backups.
+      </Card>
+      <Card title="Authentication" icon="shield-check">
+        OAuth providers, JWT issuers, and user directory services.
+      </Card>
+      <Card title="Custom API" icon="plug">
+        A managed API endpoint you define and configure within the platform.
+      </Card>
+    </CardGroup>
+
+    After selecting a category, choose the specific service you want from the list of available options.
+  </Step>
+
+  <Step title="Name your resource">
+    Enter a display name for the resource. This name appears in the project dashboard, the service connection builder, and deployment logs.
+
+    <Tip>
+      Use a descriptive, lowercase name that combines the resource type and its purpose — for example, `users-db`, `media-storage`, or `oauth-provider`. Avoid generic names like `database1` that become ambiguous when a project grows.
+    </Tip>
+  </Step>
+
+  <Step title="Select a region">
+    Choose the geographic region where the resource will be hosted. Select a region that is close to your users or to other resources it will communicate with to minimize latency.
+
+    <Note>
+      Region selection is permanent. You cannot move a resource to a different region after creation without deleting and recreating it.
+    </Note>
+  </Step>
+
+  <Step title="Choose a resource tier">
+    Select the performance tier that fits your needs. Tiers determine compute capacity, storage limits, and connection throughput.
+
+    <AccordionGroup>
+      <Accordion title="Starter">
+        Best for development and proof-of-concept work. Includes limited connections and storage with no uptime guarantee. Not recommended for production traffic.
+      </Accordion>
+      <Accordion title="Standard">
+        Suitable for small production workloads. Includes automatic backups, a 99.9% uptime SLA, and moderate connection limits.
+      </Accordion>
+      <Accordion title="Pro">
+        Designed for high-traffic production applications. Includes read replicas (for databases), priority support, a 99.99% uptime SLA, and expanded storage capacity.
+      </Accordion>
+    </AccordionGroup>
+
+    <Tip>
+      Start with **Starter** for development environments and upgrade the tier when you promote the resource to staging or production. Tier upgrades apply without downtime.
+    </Tip>
+  </Step>
+
+  <Step title="Confirm and create">
+    Review the summary panel showing the resource name, type, region, and tier. Click **Create Resource** to provision it.
+
+    Provisioning typically completes within 30 to 90 seconds. The resource appears in your project dashboard with a **Ready** status indicator when it is available.
+  </Step>
+</Steps>
+
+<Note>
+  After the resource is created, configure its settings using the Configuration Panel. See [Configuring components](/guides/configuring-components) for instructions.
+</Note>

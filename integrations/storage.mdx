@@ -1,0 +1,175 @@
+---
+title: "Storage Integration: Buckets, CDN, and File Management"
+description: "Create storage buckets, set public or private access, generate signed URLs, enable CDN delivery, configure image optimization, and manage storage quotas."
+---
+
+The storage integration gives your project a managed file store backed by S3-compatible object storage. You create buckets to organize your files, control who can access them, and optionally enable CDN delivery or image optimization to serve assets faster. Everything is configured through the dashboard — no command-line tools or cloud provider consoles required.
+
+## Creating a storage bucket
+
+<Steps>
+  <Step title="Open the resource wizard">
+    From your project dashboard, click **+ Add Resource**, then select **Storage**.
+  </Step>
+  <Step title="Name your bucket">
+    Enter a name for the bucket. Bucket names must be lowercase, contain only letters, numbers, and hyphens, and be unique within your project.
+  </Step>
+  <Step title="Choose a region">
+    Select the region where your files will be stored. Choose a region close to your users or the same region as your other project resources to minimize latency.
+  </Step>
+  <Step title="Set initial access permissions">
+    Choose **Private** (recommended) or **Public** for the bucket's default access level. You can change this later in the bucket settings.
+  </Step>
+  <Step title="Click Create">
+    Click **Create Bucket**. The bucket is provisioned within seconds and appears in your project's storage resource list.
+  </Step>
+</Steps>
+
+## Configuring bucket permissions
+
+Bucket permissions control whether files stored in the bucket are readable by anyone or only by users with a valid signed URL or access token.
+
+<Tabs>
+  <Tab title="Private bucket">
+    A private bucket blocks all unauthenticated access. Files are only accessible via signed URLs or through authenticated API requests using your project's storage access keys.
+
+    To set a bucket to private:
+
+    1. Click the bucket's resource card, then click **Settings**.
+    2. Under **Access**, select **Private**.
+    3. Click **Save Settings**.
+
+    Use private buckets for:
+    - User-uploaded documents, images, and files tied to specific accounts.
+    - Internal assets not intended for public consumption.
+    - Compliance-sensitive data that requires access control.
+
+    <Note>
+      All newly created buckets default to private. If you did not change the access level during creation, your bucket is already private.
+    </Note>
+  </Tab>
+  <Tab title="Public bucket">
+    A public bucket allows anyone to read files by accessing their direct URL. Write access is still restricted to authenticated requests using your access keys.
+
+    To set a bucket to public:
+
+    1. Click the bucket's resource card, then click **Settings**.
+    2. Under **Access**, select **Public (read-only)**.
+    3. Click **Save Settings**.
+
+    Use public buckets for:
+    - Static website assets such as CSS, JavaScript, and images.
+    - Marketing images and downloadable resources.
+    - Open datasets or files that are safe to serve to any visitor.
+
+    <Warning>
+      Making a bucket public exposes all current and future files in it to the open internet. Verify that no sensitive or private files exist in the bucket before switching it to public access.
+    </Warning>
+  </Tab>
+</Tabs>
+
+## Uploading files via the dashboard
+
+You can upload files directly through the dashboard without using an API or SDK.
+
+1. Click your storage bucket's resource card, then click **Files**.
+2. Click **Upload Files** and select one or more files from your computer, or drag and drop files onto the file browser.
+3. Wait for the upload progress indicator to reach 100%. Uploaded files appear in the file list immediately.
+
+You can also create folders to organize your files:
+
+1. In the **Files** view, click **New Folder**.
+2. Enter a folder name and click **Create**.
+3. Navigate into the folder and upload files directly there.
+
+<Tip>
+  For bulk uploads or programmatic file management, use the storage access keys found in the **Credentials** tab of your bucket resource to connect a compatible S3 client or SDK.
+</Tip>
+
+## Generating signed URLs for private files
+
+Signed URLs grant temporary, time-limited access to a specific private file without making the entire bucket public.
+
+<Steps>
+  <Step title="Open the file browser">
+    Click your bucket's resource card, then click **Files**. Navigate to the file you want to share.
+  </Step>
+  <Step title="Open file options">
+    Hover over the file row and click the **...** (more options) menu that appears on the right, then select **Generate Signed URL**.
+  </Step>
+  <Step title="Set expiry duration">
+    Choose how long the signed URL should remain valid: 15 minutes, 1 hour, 24 hours, or 7 days. After this duration the URL stops working.
+  </Step>
+  <Step title="Copy the signed URL">
+    Click **Generate**. The signed URL appears in a dialog. Click **Copy** to copy it to your clipboard. Share this URL with the intended recipient.
+  </Step>
+</Steps>
+
+<Warning>
+  Signed URLs grant access to anyone who has the link, regardless of whether they are logged in to your project. Do not post signed URLs in public locations. If a URL is compromised, you can revoke it by rotating your storage access keys.
+</Warning>
+
+## Enabling CDN for faster file delivery
+
+The CDN (Content Delivery Network) option caches your files on edge servers distributed globally so that users download assets from a location close to them, reducing load times.
+
+1. Click your bucket's resource card, then click **Settings**.
+2. Toggle **Enable CDN** to on.
+3. Optionally set a custom **CDN domain** if you want to serve files from your own subdomain instead of the platform's default CDN domain.
+4. Click **Save Settings**.
+
+Once CDN is enabled, the **Files** tab shows a **CDN URL** column next to the default storage URL for each file. Use the CDN URLs in your application to serve assets through the edge network.
+
+<Info>
+  CDN caching has a default TTL (time-to-live) of 24 hours. If you update a file and need the new version to be served immediately, use the **Purge CDN Cache** button in the bucket settings to clear cached copies from the edge.
+</Info>
+
+## Setting up image optimization
+
+Image optimization automatically resizes, compresses, and converts images on the fly based on URL parameters. This reduces page weight without requiring you to pre-generate multiple image sizes.
+
+<Steps>
+  <Step title="Enable image optimization">
+    Open your bucket's **Settings** and toggle **Enable image optimization** to on. Click **Save Settings**.
+  </Step>
+  <Step title="Use transformation parameters in your URLs">
+    Append query parameters to any image URL served from this bucket to request a transformed version. The original file is never modified.
+
+    ```text
+    https://cdn.<your-project>.platform.app/images/photo.jpg?w=800&h=600&fit=cover&fmt=webp&q=80
+    ```
+
+    Supported parameters:
+
+    | Parameter | Description | Example |
+    |-----------|-------------|---------|
+    | `w` | Width in pixels | `w=800` |
+    | `h` | Height in pixels | `h=600` |
+    | `fit` | Resize behavior: `cover`, `contain`, `fill` | `fit=cover` |
+    | `fmt` | Output format: `webp`, `avif`, `jpeg`, `png` | `fmt=webp` |
+    | `q` | Quality, 1–100 | `q=80` |
+  </Step>
+</Steps>
+
+<Tip>
+  Serving images in `webp` or `avif` format with a quality of 75–85 typically reduces file size by 30–50% compared to JPEG, with no perceptible quality loss for most images.
+</Tip>
+
+## Managing storage quotas
+
+Each project plan includes a storage quota. The quota dashboard shows your current usage and how much space remains.
+
+To view your storage usage:
+
+1. Click your bucket's resource card, then click **Usage**.
+2. The **Storage used** bar shows the total bytes consumed across all files in the bucket.
+3. The **Bandwidth used** bar shows how much data has been transferred out (downloads and CDN delivery) this billing period.
+
+If you approach your plan's quota limit, Digital Infrastructure Creator sends a warning notification to your account email. You can:
+
+- **Delete unused files** — Browse the file list and delete files you no longer need. Deletions reduce usage immediately.
+- **Upgrade your plan** — Go to **Settings > Billing** to increase your storage quota by moving to a higher plan tier.
+
+<Note>
+  Storage usage is calculated as the sum of all file sizes across all buckets in your project. CDN-cached copies do not count toward your storage quota.
+</Note>

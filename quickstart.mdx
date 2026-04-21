@@ -1,0 +1,106 @@
+---
+title: "Quickstart: Deploy Infrastructure in 5 Minutes"
+description: "Create your first project, add a PostgreSQL database resource, and deploy it to your development environment using the Digital Infrastructure Creator platform."
+---
+
+This guide walks you through the full cycle of creating a project, adding a resource, and deploying it — all without writing a single line of code. By the end, you'll have a live PostgreSQL database running in your development environment and visible in your monitoring dashboard.
+
+<Info>
+  You need a Digital Infrastructure Creator account to follow this guide. If you don't have one yet, the first step covers signing up.
+</Info>
+
+<Steps>
+  <Step title="Sign up and open the platform">
+    Go to the [Digital Infrastructure Creator platform](https://replit.com/@EchoOneSolution/Digital-Infrastructure-Creator) and create your account. No credit card is required.
+
+    Once you're signed in, you land on the **Home** screen, which shows your projects. If this is your first time, the project list is empty.
+  </Step>
+
+  <Step title="Create your first project">
+    A project is the workspace that holds all your infrastructure resources.
+
+    1. Click **New Project** in the top-right corner of the Home screen.
+    2. Enter a name for your project, for example `my-first-app`.
+    3. Select a **region** closest to your users.
+    4. Click **Create Project**.
+
+    The platform opens your new project and displays the **Resources** panel on the left and the **Canvas** in the center.
+
+    <Tip>
+      Choose a region you expect to keep. While you can change regions later, it requires redeploying all resources.
+    </Tip>
+  </Step>
+
+  <Step title="Add a database resource using the wizard">
+    Resources are the individual infrastructure components inside your project.
+
+    1. Click **Add Resource** in the Resources panel.
+    2. The resource wizard opens. Select **Database** from the resource type list.
+    3. Choose **PostgreSQL** as the database engine.
+    4. In the configuration panel on the right, set:
+       - **Resource name**: `primary-db`
+       - **Database name**: `app_data`
+       - **Tier**: Development (for this guide)
+    5. Click **Add to Project**.
+
+    Your new `primary-db` resource appears on the Canvas as a node. The Resources panel on the left now lists it under **Databases**.
+
+    <Note>
+      The Development tier is free and designed for testing. Switch to the Production tier before going live with real user data.
+    </Note>
+  </Step>
+
+  <Step title="Deploy to your development environment">
+    Deploying sends your configured infrastructure to the selected environment and provisions the actual cloud resources.
+
+    1. Click **Deploy** in the top toolbar.
+    2. In the deployment dialog, confirm the target environment is set to **Development**.
+    3. Review the deployment summary — it lists the resources that will be created.
+    4. Click **Confirm Deploy**.
+
+    A progress indicator appears in the toolbar. Deployment typically takes 30–90 seconds for a single database resource. When it completes, a success banner confirms that your environment is live.
+
+    <Warning>
+      Deploying to **Production** incurs costs based on the resource tiers you've selected. Always test in Development first.
+    </Warning>
+  </Step>
+
+  <Step title="View your resource in the dashboard">
+    The monitoring dashboard gives you a real-time view of your deployed resources.
+
+    1. Click **Dashboard** in the left navigation.
+    2. Select your `primary-db` resource from the resource list.
+    3. The dashboard displays:
+       - **Status**: Running, Stopped, or Error
+       - **Connection details**: Host, port, and credentials
+       - **Usage metrics**: CPU, memory, and storage consumption
+       - **Logs**: Recent activity and query logs
+
+    Copy the connection string from the **Connection details** panel and use it to connect your application to the database.
+
+    <Tip>
+      You can set environment variables in your application directly from the dashboard by clicking **Export connection** and selecting your preferred format.
+    </Tip>
+  </Step>
+</Steps>
+
+## You've deployed your first resource
+
+Your PostgreSQL database is now running in your development environment. From here, you can add more resources, connect them together with service connections, and deploy additional environments.
+
+## What's next
+
+<CardGroup cols={2}>
+  <Card title="Core concepts" icon="book-open" href="/core-concepts">
+    Understand how projects, resources, components, environments, and service connections work together.
+  </Card>
+  <Card title="Adding more resources" icon="plus" href="/guides/creating-resources">
+    Add storage, authentication, or API resources to your project using the same wizard.
+  </Card>
+  <Card title="Connecting services" icon="arrows-left-right" href="/guides/connecting-services">
+    Use the drag-and-drop connection builder to link your database to other resources.
+  </Card>
+  <Card title="Deploying to production" icon="rocket" href="/guides/deploying">
+    Learn what changes when you move from development to staging and production environments.
+  </Card>
+</CardGroup>

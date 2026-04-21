@@ -1,0 +1,111 @@
+---
+title: "Deploy Your Infrastructure to Any Environment"
+description: "Understand deployment environments, pass the pre-deployment checklist, trigger a one-click deployment, monitor progress, and roll back if something goes wrong."
+---
+
+Deploying your infrastructure pushes your resources, configurations, and service connections to a live environment where they handle real traffic. Digital Infrastructure Creator supports three environments — development, staging, and production — each with its own isolated set of resources. Before triggering a deployment, the platform runs an automated checklist to catch misconfigurations early, so you spend less time debugging failed deployments and more time shipping.
+
+## Understand environments
+
+Each environment is a fully isolated copy of your infrastructure. Resources in one environment cannot communicate with resources in another environment unless you explicitly configure a cross-environment connection.
+
+<Tabs>
+  <Tab title="Development">
+    The development environment is for active work. Resources here use the **Starter** tier by default and have relaxed rate limits to support rapid iteration. Deployments to development are fast and do not require approval.
+
+    Use development to:
+    - Test new resources before promoting them to staging
+    - Experiment with configuration changes without affecting other team members
+    - Verify service connections work as expected
+  </Tab>
+  <Tab title="Staging">
+    The staging environment mirrors production as closely as possible. Use it to validate that your full infrastructure stack behaves correctly under realistic conditions before you release to users.
+
+    Use staging to:
+    - Run integration and load tests against production-equivalent configuration
+    - Demonstrate changes to stakeholders before they go live
+    - Catch environment-specific issues that development might not surface
+
+    <Note>
+      Staging resources use the same tier as production by default. This ensures that performance characteristics, connection limits, and storage behavior match what users will experience.
+    </Note>
+  </Tab>
+  <Tab title="Production">
+    The production environment serves live user traffic. Deployments here require passing the full pre-deployment checklist and, if your project has deployment approvals enabled, sign-off from a project owner.
+
+    <Warning>
+      Always deploy to staging and verify your changes before promoting to production. A failed production deployment can interrupt service for your users. If you need to revert quickly, use the rollback feature described below.
+    </Warning>
+  </Tab>
+</Tabs>
+
+## Deploy your infrastructure
+
+<Steps>
+  <Step title="Select an environment">
+    In your project dashboard, use the **Environment** dropdown in the top navigation bar to select the target environment: **Development**, **Staging**, or **Production**.
+
+    All subsequent actions — including the deployment you trigger — apply to the selected environment.
+  </Step>
+
+  <Step title="Review the pre-deployment checklist">
+    Click **Deploy** to open the deployment panel. Before the deployment starts, the platform automatically runs a series of validation checks and displays the results in the checklist.
+
+    <AccordionGroup>
+      <Accordion title="Resource configuration checks">
+        Verifies that every resource in the project has a complete, valid configuration. Resources with missing required settings are flagged with the specific fields that need attention.
+      </Accordion>
+      <Accordion title="Service connection checks">
+        Confirms that all service connections reference resources that exist in the selected environment and that the permission settings are valid.
+      </Accordion>
+      <Accordion title="Tier compatibility checks">
+        Ensures that the resource tiers you selected are available in the target environment. For example, the Starter tier is not available in production.
+      </Accordion>
+      <Accordion title="Quota checks">
+        Verifies that the deployment does not exceed your plan's resource quotas for the selected environment.
+      </Accordion>
+    </AccordionGroup>
+
+    If any check fails, the **Deploy** button remains disabled and each failed check displays a link to the setting that needs to be corrected. Fix the issues and return to the deployment panel — the checklist re-runs automatically.
+  </Step>
+
+  <Step title="Trigger the deployment">
+    Once all checklist items show a green checkmark, click **Confirm Deployment**. The platform begins provisioning or updating resources in the selected environment.
+
+    <Warning>
+      For production deployments: double-check that you have selected **Production** in the environment dropdown before confirming. The environment label is also displayed in the confirmation dialog. If your project requires deployment approvals, the deployment enters a **Pending approval** state until a project owner approves it.
+    </Warning>
+  </Step>
+
+  <Step title="Monitor deployment progress">
+    The deployment panel switches to a live progress view. Each resource is listed with its current deployment status.
+
+    | Status | Meaning |
+    |--------|---------|
+    | **Queued** | Waiting for a deployment slot |
+    | **Provisioning** | Resource is being created or updated |
+    | **Configuring** | Settings and connections are being applied |
+    | **Ready** | Resource is live and accepting traffic |
+    | **Failed** | Deployment encountered an error — see the log |
+
+    Click any resource row to expand its deployment log and see detailed output. Most deployments complete within two to five minutes.
+
+    <Tip>
+      Keep the deployment panel open until all resources show **Ready**. If you navigate away, you can return to the deployment history from the **Deployments** tab in the project sidebar.
+    </Tip>
+  </Step>
+
+  <Step title="Roll back a deployment">
+    If a deployment introduces a problem, you can revert the entire environment to its previous state.
+
+    1. Open the **Deployments** tab in the project sidebar.
+    2. Find the deployment you want to revert from and click **Rollback** next to it.
+    3. Review the resources that will be affected and confirm.
+
+    The platform restores the previous resource configurations and service connections. A rollback is itself recorded as a new deployment entry so you have a complete audit trail.
+
+    <Warning>
+      Rolling back does not restore data that was written to a database or storage bucket after the deployment. Configuration and infrastructure state are restored, but user-generated data is not. Always back up critical data before deploying changes that modify schema or storage structure.
+    </Warning>
+  </Step>
+</Steps>

@@ -1,0 +1,86 @@
+---
+title: "Connect Two Resources with a Service Connection"
+description: "Use the drag-and-drop Service Connection builder to link resources, configure access permissions, and verify the connection works before you deploy."
+---
+
+Resources in your project often need to communicate with each other — an authentication service needs to read from a user database, a storage bucket needs to accept uploads from an API, or a custom API needs query access to a relational database. A Service Connection is a configured link between two resources that grants the necessary access while enforcing the permissions you define. The Service Connection builder lets you create these links visually, without writing connection strings or access policies by hand.
+
+## Why connect services
+
+Before creating a connection, it helps to understand what a Service Connection does and why it matters.
+
+<CardGroup cols={2}>
+  <Card title="Controlled access" icon="lock">
+    Connections enforce least-privilege permissions. A resource only gets the access it needs — nothing more.
+  </Card>
+  <Card title="Automatic credential injection" icon="key">
+    The platform injects connection credentials into each resource automatically, so you never manage secrets manually.
+  </Card>
+  <Card title="Environment isolation" icon="layers">
+    Connections are scoped to an environment. A development database is never accidentally accessible from production.
+  </Card>
+  <Card title="Auditable links" icon="list-check">
+    Every connection is logged, so you always know which resources can communicate with each other.
+  </Card>
+</CardGroup>
+
+## Create a service connection
+
+<Steps>
+  <Step title="Open the Service Connection builder">
+    In your project dashboard, click **Connections** in the left sidebar. The Service Connection builder opens, displaying all resources in the current project as nodes on a canvas.
+  </Step>
+
+  <Step title="Select the source resource">
+    Click the resource that will initiate the connection — for example, a custom API that needs to query a database. A blue outline appears around the selected node.
+
+    <Note>
+      The source resource is the one that actively consumes the other. If you are connecting a database to an authentication service, the authentication service is typically the source because it queries the database to look up users.
+    </Note>
+  </Step>
+
+  <Step title="Drag to the target resource">
+    Click and drag the connection handle (the small circle on the edge of the source node) to the target resource. Release the mouse when the target node is highlighted. A connection line appears between the two nodes and a **Connection Settings** panel opens on the right.
+  </Step>
+
+  <Step title="Configure connection permissions">
+    In the Connection Settings panel, define what the source resource is allowed to do with the target. Available permissions vary by resource type.
+
+    <AccordionGroup>
+      <Accordion title="Database permissions">
+        Choose from **Read**, **Write**, **Read/Write**, or **Admin**. Use **Read** for services that only query data and **Write** only when the source needs to insert or update records.
+      </Accordion>
+      <Accordion title="Storage permissions">
+        Choose from **Read**, **Write**, **Delete**, or **Full access**. Grant **Delete** only to resources that explicitly need to remove objects.
+      </Accordion>
+      <Accordion title="Authentication permissions">
+        Choose from **Verify tokens** (validate incoming JWTs), **Issue tokens** (create new sessions), or **Manage users** (create, update, and delete user accounts).
+      </Accordion>
+      <Accordion title="Custom API permissions">
+        Specify which HTTP methods (**GET**, **POST**, **PUT**, **PATCH**, **DELETE**) the source resource may call on the target API.
+      </Accordion>
+    </AccordionGroup>
+
+    <Tip>
+      Grant the minimum permissions required. If a service only reads data today, do not grant write access "just in case" — you can always update the connection later. Overly permissive connections make it harder to audit what changed when something goes wrong.
+    </Tip>
+  </Step>
+
+  <Step title="Save the connection">
+    Click **Save Connection** in the Connection Settings panel. The connection line on the canvas changes from dashed to solid, indicating that the connection is saved and will be active on the next deployment.
+  </Step>
+
+  <Step title="Test the connection">
+    Click the saved connection line to select it, then click **Test Connection** in the Connection Settings panel. The platform sends a test request from the source resource to the target and reports whether authentication, network routing, and permission checks all pass.
+
+    <Note>
+      Connection tests are only available for resources that are currently deployed and in a **Ready** state. If either resource has not been deployed yet, deploy both first and then run the test. See [Deploying your infrastructure](/guides/deploying) for deployment instructions.
+    </Note>
+
+    If the test fails, the panel displays the specific check that failed (for example, "Permission denied: source lacks READ on target"). Adjust the permissions and test again until all checks pass.
+  </Step>
+</Steps>
+
+<Tip>
+  Review your connections in the **Connections** view before every production deployment. An outdated or broken connection is one of the most common causes of post-deployment errors that are difficult to trace.
+</Tip>

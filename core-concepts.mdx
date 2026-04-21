@@ -1,0 +1,154 @@
+---
+title: "Core Concepts: How Digital Infrastructure Creator Works"
+description: "Learn the key concepts in Digital Infrastructure Creator: projects, resources, environments, service connections, templates, and how deployments work."
+---
+
+Digital Infrastructure Creator is built around a small set of concepts that work together. Learning what each one means and how they relate to each other makes everything else in the platform easier to understand. This page explains each concept and shows how they connect.
+
+## Concepts at a glance
+
+Every infrastructure setup follows the same hierarchy:
+
+- A **project** contains one or more **resources**
+- Each resource is made up of **components**
+- Resources connect to each other through **service connections**
+- You deploy resources to one or more **environments** using a **deployment**
+- **Templates** give you a pre-assembled starting point for common patterns
+
+<AccordionGroup>
+  <Accordion title="Project" icon="folder-open" defaultOpen={true}>
+    A project is your top-level workspace. Everything you build lives inside a project — your resources, their configurations, your service connections, and your deployment history.
+
+    Each project maps to one application or product. If you're building a web app with a backend API, a database, and file storage, all of those resources live in the same project.
+
+    **Key properties of a project:**
+    - Has a name and a home region (where your infrastructure is deployed by default)
+    - Can contain multiple environments (development, staging, production)
+    - Keeps a full deployment history so you can audit and roll back changes
+    - Can be shared with team members with role-based access control
+
+    You create a project once and then add resources to it over time as your application grows.
+  </Accordion>
+
+  <Accordion title="Resource" icon="server">
+    A resource is a single infrastructure component inside your project — for example, a PostgreSQL database, an S3-compatible storage bucket, or an OAuth authentication provider.
+
+    Resources are the main building blocks you work with. When you use the resource wizard, you're adding a resource to your project. Each resource has:
+
+    - A **type** (database, storage, authentication, API, etc.)
+    - A **name** you assign when creating it
+    - A **configuration** you set through the UI panel (no code required)
+    - A **status** that reflects its current deployment state (Undeployed, Running, Error, etc.)
+
+    Resources are independent by default. You connect them using **service connections** when they need to communicate with each other.
+  </Accordion>
+
+  <Accordion title="Component" icon="cube">
+    A component is a building block within a resource. Resources are made up of one or more components.
+
+    For example:
+    - A **database resource** contains **tables** as components
+    - A **storage resource** contains **buckets** as components
+    - An **authentication resource** contains **providers** (such as Google or GitHub OAuth) as components
+
+    You manage components inside the resource configuration panel. Adding a component to a resource doesn't require a new deployment — component-level changes are applied the next time you deploy the resource.
+
+    <Note>
+      Not all resource types expose components directly. Simple resources like a caching layer may have no sub-components to configure.
+    </Note>
+  </Accordion>
+
+  <Accordion title="Environment" icon="code-branch">
+    An environment is a deployment target. Digital Infrastructure Creator supports three environments:
+
+    | Environment | Purpose |
+    |---|---|
+    | **Development** | Local testing and active development. Free tier available. |
+    | **Staging** | Pre-production validation. Mirrors production configuration. |
+    | **Production** | Live user-facing infrastructure. Billed based on resource tiers. |
+
+    Each environment is isolated — changes in development don't affect staging or production until you explicitly deploy to those environments. You can have different resource configurations (for example, a smaller database tier in development) across environments.
+
+    When you click **Deploy**, you choose which environment to push to. The platform provisions or updates resources in that environment only.
+  </Accordion>
+
+  <Accordion title="Service connection" icon="arrows-left-right">
+    A service connection is a configured link between two resources. It tells the platform how two resources should communicate and handles the credential exchange automatically.
+
+    For example, connecting a PostgreSQL database to an authentication service creates a service connection that:
+    - Passes the database connection string to the authentication service as an environment variable
+    - Ensures the authentication service has the correct network access to the database
+    - Updates the connection automatically if database credentials rotate
+
+    You create service connections using the drag-and-drop connection builder on the Canvas. Draw a line between two resource nodes, select the connection type, and the platform handles the rest.
+
+    <Tip>
+      Service connections are direction-aware. When you connect resource A to resource B, you specify which one is the source (the one that needs access) and which is the target (the one being accessed).
+    </Tip>
+  </Accordion>
+
+  <Accordion title="Template" icon="layer-group">
+    A template is a pre-built infrastructure blueprint that you can deploy to a new project in one click. Templates include a curated set of resources already wired together with service connections and sensible default configurations.
+
+    Examples of templates available in the platform:
+    - **Web app stack**: PostgreSQL database + file storage + OAuth authentication
+    - **API backend**: PostgreSQL database + caching layer + rate-limited API gateway
+    - **Static site with storage**: CDN-backed storage bucket with a custom domain configuration
+
+    When you deploy a template, every resource in the blueprint is added to your project. You can then customize each resource's configuration before deploying to an environment.
+
+    Templates are a good starting point when you know what type of application you're building but don't want to configure each resource from scratch.
+  </Accordion>
+
+  <Accordion title="Deployment" icon="rocket">
+    A deployment is the act of pushing your configured resources to an environment. When you click **Deploy**, the platform:
+
+    1. Reads the current configuration of all resources in your project
+    2. Compares it to what's already running in the target environment
+    3. Provisions new resources, updates changed ones, and removes deleted ones
+    4. Applies all service connections to ensure resources can communicate
+    5. Records the deployment in your project's history
+
+    Deployments are atomic for a given environment — either all changes apply successfully, or the platform rolls back to the previous state and reports the error.
+
+    **Deployment states:**
+
+    | State | Meaning |
+    |---|---|
+    | **Pending** | Queued, waiting to start |
+    | **In progress** | Actively provisioning or updating resources |
+    | **Succeeded** | All resources deployed and healthy |
+    | **Failed** | One or more resources could not be deployed; rolled back |
+
+    You can view the full deployment history for a project in the **Deployments** tab. Each entry includes a timestamp, the environment it targeted, and the list of changed resources.
+  </Accordion>
+</AccordionGroup>
+
+## How the concepts work together
+
+Here's a typical flow from first login to a live application stack:
+
+1. You create a **project** for your application.
+2. You add **resources** (a database, a storage bucket, and an auth provider) using the resource wizard.
+3. Inside each resource, you configure its **components** (tables, buckets, OAuth providers) through the UI panel.
+4. You draw **service connections** on the Canvas to link the auth provider to the database and the database to storage.
+5. You select the **Development environment** and click **Deploy**.
+6. The platform runs a **deployment**, provisions all resources, and reports success.
+7. You test, iterate, and when ready, deploy to **Staging**, then **Production**.
+
+## What's next
+
+<CardGroup cols={2}>
+  <Card title="Creating resources" icon="plus" href="/guides/creating-resources">
+    Learn how to use the resource wizard to add databases, storage, auth providers, and APIs to your project.
+  </Card>
+  <Card title="Connecting services" icon="arrows-left-right" href="/guides/connecting-services">
+    Build service connections between your resources using the drag-and-drop Canvas.
+  </Card>
+  <Card title="Deploying" icon="rocket" href="/guides/deploying">
+    Understand the full deployment process and how to promote changes across environments.
+  </Card>
+  <Card title="Integrations" icon="plug" href="/integrations/overview">
+    Browse all supported resource types and their configuration options.
+  </Card>
+</CardGroup>

@@ -1,0 +1,60 @@
+---
+title: "What Is Digital Infrastructure Creator?"
+description: "Learn what Digital Infrastructure Creator does, who it's built for, and how it eliminates the complexity of provisioning and managing cloud infrastructure."
+---
+
+Digital Infrastructure Creator is a no-code platform that lets you build, configure, and deploy production-ready digital infrastructure entirely through a visual interface. Instead of writing configuration files or learning cloud provider CLIs, you use guided wizards, drag-and-drop connectors, and one-click deployments to go from idea to live infrastructure in minutes.
+
+## Who it's for
+
+Digital Infrastructure Creator is designed for teams and individuals who need cloud infrastructure without the overhead of managing it manually:
+
+- **Founders and product teams** who want to ship quickly without a dedicated DevOps engineer
+- **Developers** who understand infrastructure concepts but want to spend time building features, not YAML
+- **Technical operators** who manage infrastructure for multiple products and need a consistent, repeatable process
+
+## What problems it solves
+
+Setting up cloud infrastructure traditionally requires deep expertise across databases, networking, authentication, storage, and deployment pipelines. Digital Infrastructure Creator abstracts all of that into a unified interface where you make decisions visually and the platform handles the implementation.
+
+<CardGroup cols={2}>
+  <Card title="No configuration files" icon="file-slash">
+    Configure every resource through a UI panel. No YAML, no Terraform, no CLI commands required.
+  </Card>
+  <Card title="Visual service connections" icon="arrows-left-right">
+    Connect resources to each other using the drag-and-drop connection builder. The platform generates the correct bindings automatically.
+  </Card>
+  <Card title="One-click deployments" icon="rocket">
+    Deploy your entire infrastructure stack to development, staging, or production with a single click.
+  </Card>
+  <Card title="Real-time monitoring" icon="chart-line">
+    Watch resource health, usage metrics, and logs stream live in the dashboard — no external monitoring setup needed.
+  </Card>
+  <Card title="Pre-built templates" icon="layer-group">
+    Start from a template for common infrastructure patterns and customize it to fit your project.
+  </Card>
+  <Card title="Multi-environment support" icon="code-branch">
+    Manage development, staging, and production environments from the same project with isolated configurations.
+  </Card>
+</CardGroup>
+
+## How it works
+
+Every infrastructure setup in Digital Infrastructure Creator starts with a **project** — a workspace that holds all the resources for one application or product. Inside a project, you add **resources** (databases, storage buckets, authentication providers, APIs) using the resource wizard. Resources are made up of **components**, such as tables in a database or buckets in storage.
+
+Once your resources are configured, you connect them together using **service connections** — links that let your resources communicate and share credentials. When everything is ready, you select an **environment** and click **Deploy**.
+
+<Note>
+  You do not need a credit card or cloud provider account to create your first project. Digital Infrastructure Creator manages the underlying infrastructure on your behalf.
+</Note>
+
+## What's next
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="bolt" href="/quickstart">
+    Follow a hands-on guide to deploy your first database resource in under five minutes.
+  </Card>
+  <Card title="Core concepts" icon="book-open" href="/core-concepts">
+    Learn the key terms — projects, resources, components, environments, and more — before you start building.
+  </Card>
+</CardGroup>

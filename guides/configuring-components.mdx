@@ -1,0 +1,75 @@
+---
+title: "Configure a Resource Using the Settings Panel"
+description: "Learn how to open the Configuration Panel, edit resource settings like connection limits and storage capacity, and apply changes to live infrastructure."
+---
+
+Once a resource is created, you can tune its behavior through the Configuration Panel — a dedicated settings interface that exposes every configurable option for that resource type. The panel lets you adjust connection limits, storage capacity, authentication rules, and more without writing a single line of configuration code. Changes you save are validated before being applied, so the platform catches misconfigurations before they reach your infrastructure.
+
+<Steps>
+  <Step title="Open the Configuration Panel">
+    In your project dashboard, locate the resource you want to configure and click its name to open the resource detail view. Then click the **Configure** tab at the top of the detail view.
+
+    The Configuration Panel loads with all current settings pre-populated.
+  </Step>
+
+  <Step title="Edit general settings">
+    The **General** section contains settings that apply to the resource as a whole, regardless of type. Common fields include:
+
+    - **Display name** — the label shown in the dashboard and logs
+    - **Description** — a free-text note for your team
+    - **Tags** — key-value pairs for organizing resources across projects
+  </Step>
+
+  <Step title="Edit resource-specific settings">
+    Below the general section, settings specific to the resource type are grouped by category. The options you see depend on what kind of resource you are configuring.
+
+    <Tabs>
+      <Tab title="Database">
+        - **Max connections** — the maximum number of simultaneous client connections
+        - **Connection timeout** — how long (in seconds) to wait before dropping an idle connection
+        - **Automatic backups** — enable and set a daily backup window
+        - **Backup retention** — number of days to retain automatic backups (1–30)
+      </Tab>
+      <Tab title="Storage">
+        - **Storage capacity** — the maximum size of the bucket in GB
+        - **Access policy** — public read, private, or custom ACL rules
+        - **Versioning** — keep historical versions of overwritten objects
+        - **Lifecycle rules** — automatically archive or delete objects after a set number of days
+      </Tab>
+      <Tab title="Authentication">
+        - **Token expiry** — how long issued tokens remain valid
+        - **Allowed redirect URIs** — permitted callback URLs for OAuth flows
+        - **Multi-factor authentication** — require MFA for all users or a specific user group
+        - **Session timeout** — maximum idle time before a session is invalidated
+      </Tab>
+      <Tab title="Custom API">
+        - **Base path** — the URL prefix for all endpoints in this API resource
+        - **Rate limiting** — maximum requests per minute per client
+        - **CORS origins** — allowed origins for cross-origin requests
+        - **Authentication requirement** — require a bearer token for all routes
+      </Tab>
+    </Tabs>
+  </Step>
+
+  <Step title="Save your changes">
+    Click **Save Changes** at the bottom of the Configuration Panel. The platform validates all field values before saving. If any field contains an invalid value, the panel highlights it with an error message and does not save until the issue is resolved.
+
+    <Note>
+      Saving changes updates the stored configuration but does not automatically apply those changes to a running resource. You must apply changes explicitly in the next step.
+    </Note>
+  </Step>
+
+  <Step title="Apply changes to a running resource">
+    After saving, a yellow **Pending changes** banner appears at the top of the resource detail view. Click **Apply Changes** to push the updated configuration to the running resource.
+
+    <Warning>
+      Applying some settings — such as reducing the maximum number of database connections or changing the storage access policy — takes effect immediately and may interrupt active clients. Schedule these changes during a low-traffic period if the resource is serving production traffic.
+    </Warning>
+
+    The banner changes to **Changes applied** when the update completes. For changes that require a brief restart (such as certain database parameter changes), the platform performs a rolling restart to minimize downtime.
+  </Step>
+</Steps>
+
+<Note>
+  Configuration history is available in the **Audit log** tab of the resource detail view. Each saved configuration is timestamped and attributed to the team member who made the change.
+</Note>

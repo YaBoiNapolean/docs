@@ -1,0 +1,207 @@
+---
+title: "Authentication Integrations: OAuth, SSO, and More Setup"
+description: "Configure OAuth providers, email/password, magic links, and SSO/SAML for your project. Manage redirect URLs, allowed domains, and auth methods."
+---
+
+Authentication integrations give your project a fully managed identity layer without building login flows from scratch. You choose which authentication methods to enable — OAuth providers, email/password, magic link, or enterprise SSO/SAML — and configure each one through the settings panel. Digital Infrastructure Creator handles token management, session handling, and secure credential storage for you.
+
+## Available authentication methods
+
+- **OAuth 2.0 providers** — Let users log in with their existing Google, GitHub, or Microsoft account.
+- **Email/password** — A traditional login flow with hashed password storage and optional email verification.
+- **Magic link** — Passwordless authentication that sends a one-time sign-in link to the user's email address.
+- **Enterprise SSO/SAML** — Connect your project to a corporate identity provider such as Okta, Azure AD, or any SAML 2.0-compliant IdP.
+
+## Adding the authentication integration
+
+<Steps>
+  <Step title="Open the resource wizard">
+    From your project dashboard, click **+ Add Resource**, then select **Authentication**.
+  </Step>
+  <Step title="Name the integration">
+    Give your authentication integration a name. Most projects use a single authentication integration per project.
+  </Step>
+  <Step title="Click Create">
+    Click **Create Authentication**. The integration is provisioned and its resource card appears in your dashboard. You can now enable individual auth methods from the **Settings** tab.
+  </Step>
+</Steps>
+
+## Authentication method setup
+
+<AccordionGroup>
+  <Accordion title="Google OAuth">
+    Google OAuth lets users sign in with their Google account. You need a Google Cloud project with the OAuth 2.0 API enabled to obtain a client ID and secret.
+
+    <Steps>
+      <Step title="Create OAuth credentials in Google Cloud">
+        Go to the [Google Cloud Console](https://console.cloud.google.com), open **APIs & Services > Credentials**, and click **Create Credentials > OAuth client ID**. Choose **Web application** as the application type.
+      </Step>
+      <Step title="Copy the authorized redirect URI">
+        In your Digital Infrastructure Creator dashboard, open the authentication resource, click **Settings**, then click **Google**. Copy the **Redirect URI** shown on the page.
+      </Step>
+      <Step title="Add the redirect URI in Google Cloud">
+        Paste the redirect URI into the **Authorized redirect URIs** field in the Google Cloud credentials form, then click **Save**. Google generates a client ID and client secret.
+      </Step>
+      <Step title="Enter credentials in the dashboard">
+        Back in your authentication settings, paste the **Client ID** and **Client Secret** into the corresponding fields, then toggle **Enable Google login** to on.
+      </Step>
+      <Step title="Save">
+        Click **Save**. Google login is now active for your project.
+      </Step>
+    </Steps>
+  </Accordion>
+
+  <Accordion title="GitHub OAuth">
+    GitHub OAuth lets users sign in with their GitHub account. You need to register an OAuth App in your GitHub account settings.
+
+    <Steps>
+      <Step title="Register a GitHub OAuth App">
+        Go to **GitHub > Settings > Developer settings > OAuth Apps** and click **New OAuth App**. Fill in the application name and homepage URL.
+      </Step>
+      <Step title="Copy the authorized callback URL">
+        In your authentication settings, click **GitHub** and copy the **Callback URL** shown on the page.
+      </Step>
+      <Step title="Add the callback URL in GitHub">
+        Paste the callback URL into the **Authorization callback URL** field in the GitHub OAuth App form, then click **Register application**. GitHub generates a client ID. Click **Generate a new client secret** to obtain the secret.
+      </Step>
+      <Step title="Enter credentials in the dashboard">
+        Paste the **Client ID** and **Client Secret** into the corresponding fields in your authentication settings, then toggle **Enable GitHub login** to on.
+      </Step>
+      <Step title="Save">
+        Click **Save**. GitHub login is now active for your project.
+      </Step>
+    </Steps>
+  </Accordion>
+
+  <Accordion title="Microsoft OAuth">
+    Microsoft OAuth lets users sign in with personal Microsoft accounts or organizational Azure AD accounts. You register an application in the Azure portal.
+
+    <Steps>
+      <Step title="Register an application in Azure">
+        Go to the [Azure portal](https://portal.azure.com), open **Azure Active Directory > App registrations**, and click **New registration**. Enter a name and choose the supported account types for your use case.
+      </Step>
+      <Step title="Copy the redirect URI">
+        In your authentication settings, click **Microsoft** and copy the **Redirect URI**.
+      </Step>
+      <Step title="Add the redirect URI in Azure">
+        In your Azure app registration, go to **Authentication > Add a platform > Web** and paste in the redirect URI. Click **Configure**.
+      </Step>
+      <Step title="Create a client secret">
+        In your Azure app registration, go to **Certificates & secrets > New client secret**. Set an expiry and click **Add**. Copy the secret value immediately — Azure hides it after you leave the page.
+      </Step>
+      <Step title="Enter credentials in the dashboard">
+        Paste the **Application (client) ID** as the Client ID and the secret value as the Client Secret in your authentication settings. Toggle **Enable Microsoft login** to on.
+      </Step>
+      <Step title="Save">
+        Click **Save**. Microsoft login is now active for your project.
+      </Step>
+    </Steps>
+  </Accordion>
+
+  <Accordion title="Email/password">
+    Email/password authentication stores user credentials securely using bcrypt hashing. You can optionally require email verification before a new account can sign in.
+
+    <Steps>
+      <Step title="Enable email/password">
+        Open your authentication resource settings and toggle **Enable email/password login** to on.
+      </Step>
+      <Step title="Configure email verification">
+        To require users to verify their email address before signing in, toggle **Require email verification** to on. Digital Infrastructure Creator sends a verification email automatically when a user registers.
+      </Step>
+      <Step title="Set password requirements">
+        Under **Password policy**, set the minimum length and choose whether to require uppercase letters, numbers, or special characters.
+      </Step>
+      <Step title="Save">
+        Click **Save**. New users can now register and sign in with an email address and password.
+      </Step>
+    </Steps>
+  </Accordion>
+
+  <Accordion title="Magic link">
+    Magic link authentication sends a one-time sign-in URL to the user's email address. No password is required. The link expires after a configurable duration.
+
+    <Steps>
+      <Step title="Enable magic link">
+        Open your authentication resource settings and toggle **Enable magic link login** to on.
+      </Step>
+      <Step title="Set link expiry">
+        Under **Magic link settings**, set how long the link remains valid. The default is 15 minutes. Users who do not click the link within that window must request a new one.
+      </Step>
+      <Step title="Configure the sender">
+        Set the **From name** and **From email address** that appear in the sign-in email. Make sure the sending domain is verified in your email settings.
+      </Step>
+      <Step title="Save">
+        Click **Save**. Users can now enter their email address on the sign-in page and receive a one-time link.
+      </Step>
+    </Steps>
+  </Accordion>
+
+  <Accordion title="Enterprise SSO/SAML">
+    Enterprise SSO/SAML connects your project to a corporate identity provider (IdP) such as Okta, Azure AD, or any SAML 2.0-compliant system. This method is best for organizations that require centralized identity management.
+
+    <Steps>
+      <Step title="Enable enterprise SSO">
+        Open your authentication resource settings and toggle **Enable enterprise SSO/SAML** to on.
+      </Step>
+      <Step title="Copy the service provider metadata">
+        Click **View SP Metadata**. Copy the **Entity ID** and **ACS (Assertion Consumer Service) URL** — you will need these to register Digital Infrastructure Creator as a service provider in your IdP.
+      </Step>
+      <Step title="Register the service provider in your IdP">
+        In your IdP admin console, create a new SAML application. Paste the Entity ID and ACS URL into the appropriate fields. Map the user attributes your project needs (at minimum, `email`).
+      </Step>
+      <Step title="Enter IdP metadata in the dashboard">
+        Download the SAML metadata XML from your IdP and upload it using the **Upload IdP Metadata** button, or manually enter the **IdP SSO URL**, **IdP Entity ID**, and **X.509 Certificate**.
+      </Step>
+      <Step title="Test the connection">
+        Click **Test SSO Connection**. Digital Infrastructure Creator initiates a SAML handshake and reports whether authentication succeeds.
+      </Step>
+      <Step title="Save">
+        Click **Save**. Users whose email domains match your allowed domains will be directed to your IdP for sign-in.
+      </Step>
+    </Steps>
+
+    <Info>
+      Enterprise SSO/SAML is available on the Team and Enterprise plans. Users on the Starter plan see this option in the settings panel but cannot enable it without upgrading.
+    </Info>
+  </Accordion>
+</AccordionGroup>
+
+## Setting redirect URLs
+
+After a user signs in or signs out, the platform redirects them to a URL you specify. You can configure separate URLs for sign-in and sign-out.
+
+1. Open your authentication resource settings.
+2. Click **Redirect URLs**.
+3. Add one or more allowed **Post sign-in redirect URLs** — these are the URLs users land on after a successful login.
+4. Add one or more **Post sign-out redirect URLs** — these are the URLs users land on after signing out.
+5. Click **Save**.
+
+<Warning>
+  Only URLs you add to the allowed list are accepted as redirect destinations. Any login attempt that specifies an unlisted redirect URL is rejected to prevent open redirect attacks.
+</Warning>
+
+## Managing allowed domains
+
+Allowed domains restrict which email addresses can register or sign in to your project. This is useful for internal tools where only your organization's email domain should have access.
+
+1. Open your authentication resource settings.
+2. Click **Allowed Domains**.
+3. Enter one or more domains (for example, `yourcompany.com`).
+4. Click **Add Domain**, then click **Save**.
+
+When allowed domains are configured, any registration or sign-in attempt using an email address from a domain not on the list is rejected with an access denied error.
+
+<Tip>
+  Leave the allowed domains list empty to permit any email address. This is the default behavior and is appropriate for public-facing applications.
+</Tip>
+
+## Enabling and disabling auth methods
+
+You can turn individual authentication methods on or off at any time without affecting your other auth configurations or existing user accounts.
+
+1. Open your authentication resource settings.
+2. Find the authentication method you want to change.
+3. Toggle it on or off.
+4. Click **Save**.
+
+Disabling an auth method prevents users from signing in through that method immediately. It does not delete user accounts or revoke existing sessions. Existing sessions remain valid until they expire naturally or are revoked manually.

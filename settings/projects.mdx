@@ -1,0 +1,155 @@
+---
+title: 'Project Settings: Teams, Environments & Secrets'
+description: 'Rename projects, manage environments, invite team members, assign roles, store secrets, and safely delete projects you no longer need.'
+---
+
+Project settings let you control every aspect of a project workspace — from its name and region to who has access and what environment variables are available at deploy time. Only project Owners and Admins can modify most settings; Members and Viewers have read-only or no access to this area.
+
+## General settings
+
+To rename a project or update its description:
+
+1. Open the project and click **Settings** in the left sidebar.
+2. Select the **General** tab.
+3. Edit the **Project Name** or **Description** fields.
+4. Click **Save**.
+
+The project region is set at creation time and cannot be changed after the first deployment. If you need a different region, create a new project and migrate your resources.
+
+## Environments
+
+Environments let you run isolated copies of your infrastructure for different stages of development. Each project starts with a **production** environment. You can add development, staging, or custom environments as needed.
+
+### Add an environment
+
+1. Go to **Settings** > **Environments**.
+2. Click **New Environment**.
+3. Enter a name (for example, `staging` or `qa`).
+4. Optionally, clone the configuration from an existing environment to start with the same resources and settings.
+5. Click **Create**.
+
+### Delete an environment
+
+1. Find the environment in the **Environments** list.
+2. Click the **...** menu next to it and select **Delete**.
+3. Type the environment name to confirm and click **Delete Environment**.
+
+<Warning>
+Deleting an environment permanently destroys all infrastructure resources running in it, including databases, storage buckets, and deployed services. This action cannot be undone and may result in data loss.
+</Warning>
+
+## Team members
+
+Invite collaborators to your project and assign each person a role that controls what they can do.
+
+### Invite a team member
+
+<Steps>
+  <Step title="Open the Members settings">
+    Go to **Settings** > **Members** and click **Invite Member**.
+  </Step>
+  <Step title="Enter the email address">
+    Type the email address of the person you want to invite. They must have or create a platform account to accept.
+  </Step>
+  <Step title="Select a role">
+    Choose the role that matches the level of access this person needs.
+  </Step>
+  <Step title="Send the invitation">
+    Click **Send Invite**. The invitee receives an email with a link to accept. Pending invitations appear in the members list until accepted or cancelled.
+  </Step>
+</Steps>
+
+### Role permissions
+
+<AccordionGroup>
+  <Accordion title="Owner">
+    The Owner has full control over the project. There is always exactly one Owner per project. Owners can:
+
+    - Manage all project settings, including billing and deletion
+    - Add, remove, and change the role of any member including Admins
+    - Transfer project ownership to another member
+    - Create, modify, and delete all environments and resources
+  </Accordion>
+  <Accordion title="Admin">
+    Admins can manage most project settings and are suited for team leads. Admins can:
+
+    - Invite and remove Members and Viewers
+    - Create and delete environments
+    - Add, configure, and delete resources
+    - Manage project secrets and environment variables
+    - Cannot delete the project or change the Owner
+  </Accordion>
+  <Accordion title="Member">
+    Members can work with infrastructure resources but cannot change project-level settings. Members can:
+
+    - View and edit resource configuration
+    - Trigger deployments
+    - View environment variables (values are hidden for secret variables)
+    - Cannot invite or remove team members
+    - Cannot delete environments or the project
+  </Accordion>
+  <Accordion title="Viewer">
+    Viewers have read-only access. They can:
+
+    - View the project dashboard and resource status
+    - View deployment history and logs
+    - Cannot make any changes to resources or settings
+    - Cannot view secret variable values
+  </Accordion>
+</AccordionGroup>
+
+### Change or remove a member
+
+To change a member's role, click the role badge next to their name in the **Members** list and select a new role from the dropdown.
+
+To remove a member, click the **...** menu next to their name and select **Remove from Project**. Removed members lose access immediately.
+
+## Secrets and environment variables
+
+Store sensitive values and configuration data as project-level secrets so your deployed resources can access them at runtime without hardcoding values in your configuration.
+
+### Add a variable
+
+1. Go to **Settings** > **Secrets & Variables**.
+2. Click **New Variable**.
+3. Enter a **Key** (for example, `DATABASE_URL`) and a **Value**.
+4. Toggle **Mark as secret** to mask the value from Members and Viewers.
+5. Select which **Environments** the variable should apply to, or choose **All Environments**.
+6. Click **Save**.
+
+<Tip>
+Use the environment scope selector to keep production credentials separate from development and staging. Variables scoped to a specific environment override variables of the same name scoped to all environments.
+</Tip>
+
+### Edit or delete a variable
+
+To edit a variable, click its key name in the list, update the fields, and click **Save**.
+
+To delete a variable, click the **...** menu next to it and select **Delete**. The variable is removed from all environments on the next deployment.
+
+<Note>
+Changes to secrets and environment variables take effect on the next deployment. Running resources continue using the previous values until you redeploy.
+</Note>
+
+## Transfer project ownership
+
+To transfer the project to another member:
+
+1. Go to **Settings** > **General** and scroll to **Transfer Ownership**.
+2. Select the member you want to become the new Owner from the dropdown.
+3. Click **Transfer** and confirm.
+
+The selected member becomes the Owner immediately. Your role changes to Admin.
+
+## Delete a project
+
+<Warning>
+Deleting a project permanently destroys all resources, environments, data, and configuration associated with it. This action cannot be undone and there is no recovery option. Export or back up any data you need before proceeding.
+</Warning>
+
+To delete a project:
+
+1. Go to **Settings** > **General** and scroll to the **Danger Zone** section.
+2. Click **Delete Project**.
+3. Type the project name exactly as shown to confirm.
+4. Click **Delete Project** to permanently remove it.

@@ -1,0 +1,216 @@
+---
+title: 'Common Issues and How to Resolve Them'
+description: 'Step-by-step fixes for deployment failures, database timeouts, authentication errors, storage permission denials, and billing quota problems.'
+---
+
+The issues below cover the most frequent problems users encounter on the platform. Each section describes what you will see, what typically causes it, and the steps to resolve it. If you work through the steps and the problem persists, contact support with the relevant error message and your project ID.
+
+<AccordionGroup>
+  <Accordion title="Deployment fails with 'Resource limit exceeded'">
+    **Symptoms**
+
+    Your deployment attempt ends with an error message such as `Deployment failed: resource limit exceeded` or `Cannot provision resource: quota reached`. The deployment log shows which resource type hit the limit.
+
+    **Likely cause**
+
+    Your account has reached the maximum number of resources, compute hours, or storage gigabytes allowed by your current plan for the billing month. Free plan accounts are also affected by per-project resource count limits.
+
+    **Resolution**
+
+    <Steps>
+      <Step title="Check your current usage">
+        Go to **Account Settings** > **Billing** > **Usage & Pricing**. Review which dimension (compute, storage, bandwidth, or resource count) is at or near its limit.
+      </Step>
+      <Step title="Remove unused resources">
+        Open each project and delete resources you are no longer actively using, such as old staging databases or decommissioned services. This frees up resource count and reduces compute hours.
+      </Step>
+      <Step title="Upgrade your plan if needed">
+        If your usage legitimately requires more capacity, go to **Account Settings** > **Billing** > **Plan** and upgrade to a higher tier. Upgrades take effect immediately.
+      </Step>
+      <Step title="Retry the deployment">
+        After reducing usage or upgrading, return to your project and click **Deploy** again.
+      </Step>
+    </Steps>
+
+    <Note>
+    On the Free plan, resources that have been idle for more than 30 minutes are paused automatically. Paused resources do not count toward compute hours but do count toward the resource limit. Delete resources you no longer need rather than letting them sit paused.
+    </Note>
+  </Accordion>
+
+  <Accordion title="Deployment fails with 'Invalid configuration'">
+    **Symptoms**
+
+    The deployment log shows `Deployment failed: invalid configuration` followed by a specific field name or resource type. The deployment does not start provisioning any infrastructure.
+
+    **Likely cause**
+
+    A required field in a resource's configuration panel is missing or has an invalid value. Common examples include a database with no storage size set, an API service with a blank port number, or an environment variable key that contains a space or special character.
+
+    **Resolution**
+
+    <Steps>
+      <Step title="Read the error message carefully">
+        The error message in the deployment log identifies the resource name and the specific field that caused the failure. Note both.
+      </Step>
+      <Step title="Open the resource configuration panel">
+        In your project, click on the resource named in the error. The configuration panel opens on the right side.
+      </Step>
+      <Step title="Correct the flagged field">
+        Update the field to a valid value. Hover over the field label to see an explanation of the expected format. Required fields are marked with a red asterisk.
+      </Step>
+      <Step title="Validate and redeploy">
+        Click **Validate Configuration** at the bottom of the panel to check for remaining errors, then click **Deploy**.
+      </Step>
+    </Steps>
+  </Accordion>
+
+  <Accordion title="Deployment fails with 'Region unavailable'">
+    **Symptoms**
+
+    The deployment log shows `Deployment failed: selected region is temporarily unavailable` or `Cannot provision in region: capacity constraints`.
+
+    **Likely cause**
+
+    The cloud region selected for your project is experiencing a temporary capacity shortage or an infrastructure incident. This is not caused by your configuration.
+
+    **Resolution**
+
+    <Steps>
+      <Step title="Check the platform status page">
+        Visit the platform status page to see if there is an active incident affecting the region. If an incident is listed, wait for it to be resolved before retrying.
+      </Step>
+      <Step title="Retry after a few minutes">
+        Regional capacity issues are often brief. Wait five to ten minutes and click **Deploy** again.
+      </Step>
+      <Step title="Switch regions if the issue persists">
+        If the region remains unavailable for an extended period, create a new project in a different region and migrate your resources. The project region cannot be changed after creation.
+      </Step>
+    </Steps>
+  </Accordion>
+
+  <Accordion title="Database connection timeouts">
+    **Symptoms**
+
+    Your application or another connected service receives `connection timeout`, `connection pool exhausted`, or `too many connections` errors when trying to reach your database resource.
+
+    **Likely cause**
+
+    Two common causes: the connection pool size is set too low for the number of concurrent clients trying to connect, or a firewall rule is blocking connections from the IP addresses of your connecting services.
+
+    **Resolution**
+
+    <Steps>
+      <Step title="Check the database connection pool setting">
+        Open your database resource's configuration panel and find the **Max Connections** or **Connection Pool Size** field. Increase it to match the expected number of concurrent connections from your services.
+      </Step>
+      <Step title="Review firewall rules">
+        Go to the **Network** tab of your database resource. Verify that the IP addresses or CIDR ranges of your connecting services are listed in the allowlist. Add any missing addresses.
+      </Step>
+      <Step title="Check the monitoring dashboard">
+        Open the **Monitoring** tab for the database resource. Review the **Active Connections** graph to see if connections are maxing out at a specific time of day, which can indicate a traffic spike requiring a higher pool limit.
+      </Step>
+      <Step title="Restart the database">
+        If connections appear stuck, go to the database resource and click **Restart**. This clears stale connections. Note that a restart causes a brief interruption.
+      </Step>
+    </Steps>
+
+    <Tip>
+    Use a connection pooler such as PgBouncer for PostgreSQL databases under heavy concurrent load. You can add it as a separate resource and connect it between your application and the database.
+    </Tip>
+  </Accordion>
+
+  <Accordion title="Authentication errors: OAuth misconfiguration">
+    **Symptoms**
+
+    Users attempting to sign in through an OAuth provider (Google, GitHub, etc.) see errors such as `redirect_uri_mismatch`, `invalid_client`, or are redirected back to a generic error page after granting permissions.
+
+    **Likely cause**
+
+    The OAuth redirect URL registered with the third-party identity provider does not exactly match the callback URL the platform is using, or the client credentials (client ID and secret) are entered incorrectly.
+
+    **Resolution**
+
+    <Steps>
+      <Step title="Copy the exact callback URL from the platform">
+        Open your authentication resource's configuration panel. In the **OAuth Settings** section, copy the **Callback URL** shown there. This is the exact URL you must register with the provider.
+      </Step>
+      <Step title="Update the OAuth app at the provider">
+        Sign in to the dashboard of your OAuth provider (for example, Google Cloud Console or GitHub Developer Settings). Find your OAuth application and add or update the authorized redirect URI to match exactly what you copied in the previous step, including the protocol (`https://`) and any trailing path segments.
+      </Step>
+      <Step title="Verify client credentials">
+        Back in the platform configuration panel, confirm that the **Client ID** and **Client Secret** match the values shown in your OAuth provider's application settings. Re-paste them if in doubt to avoid hidden whitespace.
+      </Step>
+      <Step title="Redeploy and test">
+        Click **Deploy** to apply the updated configuration, then test the OAuth sign-in flow again.
+      </Step>
+    </Steps>
+
+    <Warning>
+    OAuth tokens expire. If sign-in worked previously but suddenly stops, check whether your client secret has been rotated or expired at the provider. Generate a new secret, update it in the configuration panel, and redeploy.
+    </Warning>
+  </Accordion>
+
+  <Accordion title="Storage permission denied">
+    **Symptoms**
+
+    Requests to read or write files in a storage bucket return `403 Forbidden`, `Access Denied`, or `Permission denied`. This may appear in your application logs or when testing through the platform dashboard.
+
+    **Likely cause**
+
+    The storage bucket is set to **Private** access, which requires a signed URL for each file operation. If your application is using a direct public URL instead, the request will be denied. Alternatively, the service trying to access the bucket may not have been granted the correct access policy.
+
+    **Resolution**
+
+    <Steps>
+      <Step title="Check the bucket access setting">
+        Open your storage resource's configuration panel. Find the **Access Level** setting. If it is set to **Private**, all direct URL access is blocked by design.
+      </Step>
+      <Step title="Use signed URLs for private buckets">
+        For private buckets, generate a signed URL through the platform API or SDK before serving files to users. Signed URLs grant time-limited access to a specific file without making the bucket public.
+
+        You can generate signed URLs from the dashboard: navigate to your bucket's **Files** tab, hover over a file, click the **...** menu, and select **Generate Signed URL**. See [Generating signed URLs](/integrations/storage#generating-signed-urls-for-private-files) for step-by-step instructions.
+      </Step>
+      <Step title="Review access policies">
+        If the access level is already set correctly, go to the **Permissions** tab of your storage resource and verify that the service or API key making the request is listed with at least **Read** permission.
+      </Step>
+      <Step title="Redeploy to apply changes">
+        After updating access settings or policies, click **Deploy** to apply the changes, then retry the operation.
+      </Step>
+    </Steps>
+
+    <Note>
+    Changing a private bucket to public makes all stored files accessible to anyone with the URL. Only use public access for assets that are intentionally meant to be publicly available, such as static website files or public images.
+    </Note>
+  </Accordion>
+
+  <Accordion title="Billing quota errors and unexpected overage charges">
+    **Symptoms**
+
+    You receive an email notification about exceeding your plan limits, resources stop responding with a `quota exceeded` message, or your monthly invoice is higher than expected due to overage charges.
+
+    **Likely cause**
+
+    Usage has exceeded the compute hours, storage, or bandwidth included in your plan for the current billing month. On the Free plan, hitting a hard limit causes resources to stop responding rather than incurring overage charges.
+
+    **Resolution**
+
+    <Steps>
+      <Step title="Review your usage breakdown">
+        Go to **Account Settings** > **Billing** > **Usage & Pricing**. The usage dashboard shows how much of each dimension you have consumed and what the overage rate is.
+      </Step>
+      <Step title="Identify high-consuming resources">
+        From the usage dashboard, click **View by Resource** to see which projects and resources are consuming the most compute hours, storage, or bandwidth. Shut down or scale down resources that are using more than expected.
+      </Step>
+      <Step title="Set a billing alert">
+        Click **Set Alert** in the billing dashboard and enter a monthly spending threshold. You will receive an email before you reach that amount, giving you time to act before significant overage accumulates.
+      </Step>
+      <Step title="Upgrade your plan to avoid future overages">
+        If your usage consistently exceeds your plan's included amounts, upgrading to a higher tier will reduce per-unit overage rates and may be more cost-effective overall.
+      </Step>
+    </Steps>
+
+    <Tip>
+    On the Free plan, paused resources do not consume compute hours. The platform pauses Free plan resources after 30 minutes of inactivity automatically. You can also pause a resource manually from the resource's **...** menu in the dashboard.
+    </Tip>
+  </Accordion>
+</AccordionGroup>

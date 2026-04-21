@@ -1,0 +1,105 @@
+---
+title: "Integrations Overview: Browse and Install Connectors"
+description: "Learn how the Integration Marketplace works, how to install integrations into your project, and how to connect services together using Service Connections."
+---
+
+Integrations are pre-built connectors that link your project to third-party services and technologies. Instead of configuring services from scratch, you install an integration from the Integration Marketplace and Digital Infrastructure Creator handles provisioning, credentialing, and wiring for you. Once installed, an integration appears as a resource in your project alongside your other infrastructure components.
+
+## What is the Integration Marketplace
+
+The Integration Marketplace is an in-app catalog of all available integrations. You can browse by category, search by name, or filter by the type of service you need. Each listing shows what the integration provides, what configuration options are available, and whether the service requires external credentials.
+
+To open the Marketplace, navigate to your project and click **Integrations** in the left sidebar, then select **Browse Marketplace**.
+
+## Installing an integration
+
+<Steps>
+  <Step title="Open the Marketplace">
+    From your project dashboard, click **Integrations** in the sidebar, then click **Browse Marketplace**.
+  </Step>
+  <Step title="Find the integration you want">
+    Use the search bar or browse by category. Click an integration card to view its details, supported configuration options, and any prerequisites.
+  </Step>
+  <Step title="Click Install">
+    On the integration detail page, click **Install**. If the integration requires external credentials (such as an API key or OAuth client ID), a configuration panel opens immediately.
+  </Step>
+  <Step title="Complete the configuration">
+    Fill in any required fields in the configuration panel. Required fields are marked with an asterisk. Click **Save** to finish installing the integration.
+  </Step>
+  <Step title="Confirm the integration appears in your project">
+    After installation, the integration appears in your project's **Integrations** list. You can click it at any time to view its status, update its configuration, or access its credentials.
+  </Step>
+</Steps>
+
+<Note>
+  Some integrations are available with one click and require no external credentials. Others — such as OAuth providers — require you to register an application with the third-party service first and supply a client ID and secret.
+</Note>
+
+## How integrations appear in your project
+
+After installation, each integration is represented as a resource card in your project dashboard. The card shows the integration's name, its current status (active, pending, or error), and quick-access links to credentials and settings.
+
+You can view all installed integrations by clicking **Integrations** in the left sidebar of your project. From there you can:
+
+- Click any integration to open its configuration panel.
+- View auto-generated credentials such as connection strings or API keys.
+- Enable or disable the integration without removing it.
+
+## Connecting integrations with Service Connections
+
+Integrations become more powerful when you connect them to each other. For example, you can connect an authentication integration to a database integration so that authenticated users can only access data tied to their account.
+
+Service Connections let you build these links using a drag-and-drop interface. To create a Service Connection:
+
+1. Open your project dashboard and click **Service Connections**.
+2. Drag a line from one integration's output node to another integration's input node.
+3. Configure the connection rules in the panel that appears on the right.
+4. Click **Apply** to save the connection.
+
+Changes to Service Connections take effect on the next deployment. Click **Deploy** to push the updated configuration live.
+
+## Removing an integration
+
+<Warning>
+  Removing an integration deletes all associated resources, credentials, and data provisioned by that integration. This action cannot be undone. Back up any data you need before proceeding.
+</Warning>
+
+To remove an integration from your project:
+
+<Steps>
+  <Step title="Open the integration settings">
+    Click **Integrations** in the sidebar, then click the integration you want to remove.
+  </Step>
+  <Step title="Open the danger zone">
+    Scroll to the bottom of the configuration panel and click **Remove Integration**.
+  </Step>
+  <Step title="Confirm removal">
+    Type the integration name in the confirmation dialog and click **Confirm Remove**. The integration and all its resources are permanently deleted.
+  </Step>
+</Steps>
+
+## Explore specific integrations
+
+<CardGroup cols={3}>
+  <Card
+    title="Databases"
+    icon="database"
+    href="/integrations/databases"
+  >
+    PostgreSQL, MySQL, MongoDB, and Redis — add a managed database to your project in minutes.
+  </Card>
+  <Card
+    title="Authentication"
+    icon="lock"
+    href="/integrations/authentication"
+  >
+    Set up OAuth providers, email/password login, magic links, and enterprise SSO/SAML.
+  </Card>
+  <Card
+    title="Storage"
+    icon="hard-drive"
+    href="/integrations/storage"
+  >
+    Create storage buckets, enable CDN delivery, and manage file uploads and signed URLs.
+  </Card>
+</CardGroup>

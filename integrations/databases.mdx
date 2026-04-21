@@ -1,0 +1,181 @@
+---
+title: "Database Integrations: PostgreSQL, MySQL, MongoDB, Redis"
+description: "Add a managed database to your project with the visual wizard. Access credentials, configure connection pools, enable backups, and restore data."
+---
+
+Digital Infrastructure Creator supports four managed database types: PostgreSQL, MySQL, MongoDB, and Redis. Each database is provisioned and maintained by the platform, so you never need to manage servers, apply patches, or configure networking manually. You interact with your database through the configuration panel and access your credentials from the dashboard.
+
+## Supported databases
+
+<CardGroup cols={2}>
+  <Card title="PostgreSQL" icon="database">
+    A full-featured relational database. Best for structured data, complex queries, and applications that benefit from strong ACID compliance.
+  </Card>
+  <Card title="MySQL" icon="database">
+    A widely used relational database. Well-suited for web applications, content management systems, and read-heavy workloads.
+  </Card>
+  <Card title="MongoDB" icon="leaf">
+    A document-oriented NoSQL database. Ideal for flexible schemas, JSON-like data, and applications with rapidly evolving data models.
+  </Card>
+  <Card title="Redis" icon="bolt">
+    An in-memory data store used for caching, session storage, real-time leaderboards, and pub/sub messaging.
+  </Card>
+</CardGroup>
+
+## Adding a database to your project
+
+<Steps>
+  <Step title="Open the resource wizard">
+    From your project dashboard, click **+ Add Resource**. The resource wizard opens.
+  </Step>
+  <Step title="Select Databases">
+    In the wizard's category list, click **Databases**. You will see cards for PostgreSQL, MySQL, MongoDB, and Redis.
+  </Step>
+  <Step title="Choose your database type">
+    Click the database you want to provision, then click **Continue**.
+  </Step>
+  <Step title="Name your database">
+    Enter a name for this database resource. The name identifies it in your project dashboard and is used as the default database name unless you change it in the next step.
+  </Step>
+  <Step title="Configure initial settings">
+    Set the database name, default user, and region. For PostgreSQL and MySQL you can also choose a compute tier at this step.
+  </Step>
+  <Step title="Click Create">
+    Click **Create Database**. Provisioning typically takes under two minutes. The resource card shows a **Provisioning** status until it is ready.
+  </Step>
+</Steps>
+
+## Accessing connection credentials
+
+After your database is provisioned, open its resource card and click **Credentials**. The credentials panel displays everything you need to connect your application.
+
+<Warning>
+  Treat your database credentials as secrets. Never commit connection strings, passwords, or host details to source control or share them in public channels. Use your application's environment variable or secrets manager to inject credentials at runtime.
+</Warning>
+
+The credentials panel shows:
+
+- **Host** — the hostname or IP address of your database server.
+- **Port** — the port the database listens on.
+- **Database name** — the name of the provisioned database.
+- **Username** — the default database user.
+- **Password** — the auto-generated password for the default user. Click the eye icon to reveal it, or click **Copy** to copy it to your clipboard.
+- **Connection string** — a fully composed connection URL you can paste directly into your application.
+
+### Connection string formats
+
+<Tabs>
+  <Tab title="PostgreSQL">
+    ```text
+    postgresql://USERNAME:PASSWORD@HOST:5432/DATABASE_NAME
+    ```
+
+    Example (replace values with those from your **Credentials** panel):
+
+    ```text
+    postgresql://app_user:••••••••@db.<your-project>.platform.app:5432/myapp_db
+    ```
+  </Tab>
+  <Tab title="MySQL">
+    ```text
+    mysql://USERNAME:PASSWORD@HOST:3306/DATABASE_NAME
+    ```
+
+    Example (replace values with those from your **Credentials** panel):
+
+    ```text
+    mysql://app_user:••••••••@db.<your-project>.platform.app:3306/myapp_db
+    ```
+  </Tab>
+  <Tab title="MongoDB">
+    ```text
+    mongodb://USERNAME:PASSWORD@HOST:27017/DATABASE_NAME?authSource=admin
+    ```
+
+    Example (replace values with those from your **Credentials** panel):
+
+    ```text
+    mongodb://app_user:••••••••@db.<your-project>.platform.app:27017/myapp_db?authSource=admin
+    ```
+  </Tab>
+  <Tab title="Redis">
+    ```text
+    redis://:PASSWORD@HOST:6379
+    ```
+
+    Example (replace values with those from your **Credentials** panel):
+
+    ```text
+    redis://:••••••••@cache.<your-project>.platform.app:6379
+    ```
+
+    <Note>
+      Redis does not use a username by default. If you enable ACL-based authentication in the advanced settings, the format becomes `redis://USERNAME:PASSWORD@HOST:6379`.
+    </Note>
+  </Tab>
+</Tabs>
+
+## Configuring connection pool limits
+
+Connection pool settings control how many simultaneous connections your database accepts. Tuning these limits prevents overload and improves performance under concurrent traffic.
+
+To configure the connection pool:
+
+1. Open your database resource card and click **Settings**.
+2. Scroll to **Connection Pool**.
+3. Set **Max connections** — the maximum number of client connections allowed at one time.
+4. Set **Idle timeout** — how long (in seconds) an idle connection waits before being closed.
+5. Click **Save Settings**. Changes apply without restarting the database.
+
+<Tip>
+  Start with the default pool limits and adjust based on observed usage in your project's metrics dashboard. Over-provisioning connections wastes memory; under-provisioning causes connection refused errors under load.
+</Tip>
+
+## Enabling automated backups
+
+Automated backups create a snapshot of your database on a schedule. You can restore from any retained snapshot if data is lost or corrupted.
+
+<Steps>
+  <Step title="Open database settings">
+    Click your database resource card, then click **Settings**.
+  </Step>
+  <Step title="Enable backups">
+    Toggle **Automated Backups** to on.
+  </Step>
+  <Step title="Set the backup schedule">
+    Choose a backup frequency: **Daily**, **Every 12 hours**, or **Every 6 hours**. Daily backups are enabled by default.
+  </Step>
+  <Step title="Set the retention period">
+    Choose how many days to retain backups. The default is 7 days. Plans with extended retention are available on higher tiers.
+  </Step>
+  <Step title="Save">
+    Click **Save Settings**. The next automated backup runs at the next scheduled interval.
+  </Step>
+</Steps>
+
+<Info>
+  Redis backups use RDB snapshots. Because Redis is an in-memory store, there is an inherent window of data that may not be captured between snapshot intervals. For workloads requiring durability, consider enabling AOF persistence in the advanced Redis settings.
+</Info>
+
+## Restoring from a backup
+
+<Warning>
+  Restoring from a backup replaces your current database with the state from the selected snapshot. All data written after that snapshot was taken will be lost. This action cannot be undone.
+</Warning>
+
+To restore a database:
+
+<Steps>
+  <Step title="Open the Backups tab">
+    Click your database resource card, then click **Backups**. A list of available snapshots appears, sorted by date.
+  </Step>
+  <Step title="Select a snapshot">
+    Click the snapshot you want to restore from. Review the timestamp and size to confirm you have the right one.
+  </Step>
+  <Step title="Click Restore">
+    Click **Restore from this snapshot**. A confirmation dialog appears.
+  </Step>
+  <Step title="Confirm the restoration">
+    Type the database name in the confirmation field and click **Confirm Restore**. The restore process begins immediately and typically completes within a few minutes depending on database size.
+  </Step>
+</Steps>

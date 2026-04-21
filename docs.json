@@ -1,0 +1,81 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "luma",
+  "name": "Digital Infrastructure Creator",
+  "colors": {
+    "primary": "#040404",
+    "light": "#fc3c04",
+    "dark": "#f49c7c"
+  },
+  "favicon": "https://media.brand.dev/77d04e05-6659-4eb9-bf33-a735d83d3e5c.jpg",
+  "logo": {
+    "light": "https://media.brand.dev/55e08c47-5775-4c8f-aa0c-1eb000a8ec95.svg",
+    "dark": "https://media.brand.dev/55e08c47-5775-4c8f-aa0c-1eb000a8ec95.svg"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Support",
+        "href": "mailto:support@echoonesolution.com"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Get Started",
+      "href": "https://replit.com/@EchoOneSolution/Digital-Infrastructure-Creator"
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "core-concepts"
+            ]
+          },
+          {
+            "group": "Building Infrastructure",
+            "pages": [
+              "guides/creating-resources",
+              "guides/configuring-components",
+              "guides/connecting-services",
+              "guides/deploying"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "integrations/overview",
+              "integrations/databases",
+              "integrations/authentication",
+              "integrations/storage"
+            ]
+          },
+          {
+            "group": "Account & Settings",
+            "pages": [
+              "settings/account",
+              "settings/projects",
+              "settings/billing"
+            ]
+          },
+          {
+            "group": "Troubleshooting",
+            "pages": [
+              "troubleshooting/common-issues",
+              "troubleshooting/faq"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "socials": {}
+  }
+}

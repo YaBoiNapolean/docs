@@ -1,0 +1,120 @@
+---
+title: 'Account Settings and Profile Management'
+description: 'Update your profile, change your password, enable two-factor authentication, manage API keys, and configure notification preferences.'
+---
+
+Your account settings control your personal identity on the platform, how you authenticate, and how you access the API programmatically. Changes you make here apply to your user account across all projects you belong to.
+
+## Profile information
+
+You can update your display name, email address, and avatar from the **Profile** tab in account settings. Your display name appears to teammates in shared projects, and your avatar helps collaborators identify you quickly.
+
+To update your profile:
+
+1. Open the **Account Settings** page from the user menu in the top-right corner.
+2. Click the **Profile** tab.
+3. Edit your **Display Name** or **Email Address** in the form fields.
+4. Click **Save Changes**.
+
+To change your avatar, click the current avatar image and upload a new file (JPEG or PNG, maximum 2 MB).
+
+<Note>
+Changing your email address triggers a verification email to the new address. Your old email remains active until you confirm the new one.
+</Note>
+
+## Password
+
+Update your password from the **Security** tab. You must know your current password to set a new one.
+
+1. Navigate to **Account Settings** > **Security**.
+2. Click **Change Password**.
+3. Enter your **Current Password**.
+4. Enter and confirm your **New Password**.
+5. Click **Update Password**.
+
+Your new password must be at least 12 characters and include at least one uppercase letter, one number, and one special character.
+
+<Warning>
+After changing your password, all existing sessions on other devices are signed out immediately. You stay signed in on the device you used to make the change.
+</Warning>
+
+## Two-factor authentication
+
+Two-factor authentication (2FA) adds a second verification step when you sign in, protecting your account if your password is compromised. The platform supports authenticator apps (TOTP) such as Google Authenticator, Authy, or 1Password.
+
+<Steps>
+  <Step title="Open Security settings">
+    Go to **Account Settings** > **Security** and click **Enable Two-Factor Authentication**.
+  </Step>
+  <Step title="Scan the QR code">
+    Open your authenticator app and scan the QR code displayed on screen. If your app does not support QR codes, copy the setup key and enter it manually.
+  </Step>
+  <Step title="Enter the verification code">
+    Type the six-digit code shown in your authenticator app into the **Verification Code** field.
+  </Step>
+  <Step title="Save your recovery codes">
+    Copy or download the recovery codes shown on the next screen. Store them somewhere secure and offline — you can use these codes to access your account if you lose your authenticator device.
+  </Step>
+  <Step title="Confirm setup">
+    Click **Confirm and Enable**. Two-factor authentication is now active on your account.
+  </Step>
+</Steps>
+
+<Warning>
+Recovery codes are shown only once. If you lose your authenticator device and do not have your recovery codes, you will be locked out of your account and must contact support.
+</Warning>
+
+To disable 2FA, return to **Account Settings** > **Security**, click **Disable Two-Factor Authentication**, and enter a valid code from your authenticator app to confirm.
+
+## API keys
+
+API keys let you authenticate programmatic requests to the platform API without using your account credentials. Each key is scoped to your user account and carries the same permissions as your account role within each project.
+
+### Create an API key
+
+<Steps>
+  <Step title="Navigate to API Keys">
+    Go to **Account Settings** > **API Keys** and click **Create New Key**.
+  </Step>
+  <Step title="Name the key">
+    Enter a descriptive name that identifies how or where the key will be used (for example, `ci-pipeline` or `local-dev`).
+  </Step>
+  <Step title="Copy the key">
+    Click **Generate**. Copy the key immediately — it will not be shown again after you close this dialog.
+  </Step>
+</Steps>
+
+<Warning>
+An API key is shown in full only at the moment of creation. Store it in a secrets manager or environment variable. If you lose the key value, you must revoke it and create a new one.
+</Warning>
+
+### Revoke an API key
+
+To revoke a key, find it in the **API Keys** list, click the **...** menu next to it, and select **Revoke**. Revocation is immediate — any requests using the revoked key will start failing at once.
+
+<Warning>
+Revoking an API key cannot be undone. Any service or script using the key will stop working immediately. Update your integrations with a new key before revoking the old one to avoid downtime.
+</Warning>
+
+## Notification preferences
+
+Control which events trigger email and in-app notifications from the **Notifications** tab.
+
+<CardGroup cols={2}>
+  <Card title="Email notifications" icon="envelope">
+    Receive alerts in your inbox for deployment completions, billing events, team invitations, and security activity such as new sign-ins.
+  </Card>
+  <Card title="In-app notifications" icon="bell">
+    See alerts in the notification panel inside the platform for real-time events like resource state changes and teammate actions.
+  </Card>
+</CardGroup>
+
+To update your preferences:
+
+1. Go to **Account Settings** > **Notifications**.
+2. Toggle individual notification types on or off for each channel (email or in-app).
+3. Changes save automatically.
+
+<Tip>
+Keep security notifications (such as new sign-in alerts and API key creation) enabled on at least one channel so you can detect unauthorized access to your account.
+</Tip>

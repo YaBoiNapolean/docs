@@ -1,0 +1,77 @@
+{
+  "projectType": "saas",
+  "projectName": "Digital Infrastructure Creator",
+  "projectDescription": "A web-based tool for rapidly provisioning, configuring, and managing digital infrastructure components without writing code.",
+  "theme": "luma",
+  "primaryColor": "#040404",
+  "lightColor": "#fc3c04",
+  "darkColor": "#f49c7c",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "core-concepts"
+            ]
+          },
+          {
+            "group": "Building Infrastructure",
+            "pages": [
+              "guides/creating-resources",
+              "guides/configuring-components",
+              "guides/connecting-services",
+              "guides/deploying"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "integrations/overview",
+              "integrations/databases",
+              "integrations/authentication",
+              "integrations/storage"
+            ]
+          },
+          {
+            "group": "Account & Settings",
+            "pages": [
+              "settings/account",
+              "settings/projects",
+              "settings/billing"
+            ]
+          },
+          {
+            "group": "Troubleshooting",
+            "pages": [
+              "troubleshooting/common-issues",
+              "troubleshooting/faq"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "No-code digital infrastructure provisioning",
+    "One-click deployment to the cloud",
+    "Pre-built infrastructure templates",
+    "Real-time resource monitoring",
+    "Built-in database, authentication, and storage integrations",
+    "Team collaboration and project sharing",
+    "Environment configuration management"
+  ],
+  "publicApiSurface": [
+    "Resource creation wizard",
+    "Component configuration panel",
+    "Service connection builder",
+    "Deployment manager",
+    "Integration marketplace",
+    "Project settings dashboard",
+    "Account management portal"
+  ]
+}
